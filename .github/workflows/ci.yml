@@ -17,6 +17,9 @@ jobs:
         with:
           repository: ${{ github.repository_owner }}/umaai-next
           path: umaai_next
+      # path 依赖期望并列目录 ../umaai_next（对齐 umaai-matsuri-lab 已验证修法）
+      - name: Link engine repo as sibling (path deps expect ../umaai_next)
+        run: ln -s "$PWD/umaai_next" ../umaai_next
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
